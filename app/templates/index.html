@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Project | Bienvenido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAF9F6;    /* Crema seda */
+            --text-main: #3D3935;   /* Café muy oscuro (casi negro) */
+            --text-light: #8E8881;  /* Gris cálido */
+            --accent: #E3DED7;      /* Crema oscuro para sutiles */
+            --white: #FFFFFF;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navegación Superior */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background-color: transparent;
+        }
+
+        .logo {
+            font-weight: 500;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 20px;
+            border: 1px solid var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 15%;
+        }
+
+        .hero span {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin: 0;
+            max-width: 800px;
+        }
+
+        .hero p {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* Sección de Características */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 100px 10%;
+            background-color: var(--white);
+        }
+
+        .feature-item h3 {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Orders Project</div>
+        <div class="nav-links">
+            <a href="/login">LOGIN</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span>Gestión de Órdenes Simplificada</span>
+        <h1>Eficiencia pura para tus pedidos diarios.</h1>
+        <p>Una plataforma minimalista diseñada para registrar, organizar y dar seguimiento a tus órdenes sin distracciones.</p>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <h3>Visualización Limpia</h3>
+            <p>Adiós a las interfaces saturadas. Mira solo lo que importa: tus datos y el estado de tus órdenes.</p>
+        </div>
+        <div class="feature-item">
+            <h3>Seguridad JWT</h3>
+            <p>Acceso protegido mediante tokens de alta seguridad para que tu información esté siempre a salvo.</p>
+        </div>
+        <div class="feature-item">
+            <h3>Rapidez</h3>
+            <p>Optimizado para ser ligero, rápido y funcional en cualquier dispositivo o navegador.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 ORDERS PROJECT. ALL RIGHTS RESERVED.
+    </footer>
+
+</body>
+</html>

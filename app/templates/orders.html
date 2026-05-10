@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Project | Minimal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F9F8F5; /* Crema muy claro */
+            --card-bg: #FFFFFF;    /* Blanco puro */
+            --text-main: #4A4540;  /* Gris cálido oscuro */
+            --text-muted: #9A938C; /* Gris crema para detalles */
+            --accent: #E8E4DE;     /* Crema oscuro para bordes */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--accent);
+            background-color: var(--card-bg);
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 50px 0;
+        }
+
+        .order-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            transition: transform 0.2s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .status {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--bg-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .order-details h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        .price {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-top: 10px;
+            display: block;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Botón minimalista */
+        .btn-new {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--text-main);
+            color: white;
+            text-decoration: none;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Orders Project</h1>
+    </header>
+
+    <div class="container">
+        <div style="text-align: right;">
+            <a href="#" class="btn-new">+ Nueva Orden</a>
+        </div>
+
+        <!-- Ejemplo de una orden (esto se repetiría con un bucle for de Jinja2) -->
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <span class="order-id">ORD-{{ order.id }}</span>
+                <span class="status">{{ order.status }}</span>
+            </div>
+            <div class="order-details">
+                <h2>{{ order.product_name }}</h2>
+                <span class="price">${{ order.total_price }}</span>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not orders %}
+        <p style="text-align: center; color: var(--text-muted);">No hay órdenes registradas todavía.</p>
+        {% endif %}
+    </div>
+
+    <footer>
+        &copy; 2026 Minimalist Systems.
+    </footer>
+
+</body>
+</html>
